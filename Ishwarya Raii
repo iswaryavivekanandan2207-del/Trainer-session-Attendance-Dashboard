@@ -1,0 +1,76 @@
+import React, { useState } from "react";
+
+export default function TrainerAttendanceDashboard() {
+  const [sessions] = useState([
+    {
+      id: 1,
+      trainer: "John Smith",
+      session: "React Basics",
+      date: "2026-06-20",
+      attendance: 25,
+    },
+    {
+      id: 2,
+      trainer: "Priya Sharma",
+      session: "JavaScript Advanced",
+      date: "2026-06-21",
+      attendance: 18,
+    },
+    {
+      id: 3,
+      trainer: "Rahul Kumar",
+      session: "Node.js Workshop",
+      date: "2026-06-22",
+      attendance: 30,
+    },
+  ]);
+
+  const totalAttendance = sessions.reduce(
+    (sum, session) => sum + session.attendance,
+    0
+  );
+
+  return (
+    <div style={{ padding: "20px", fontFamily: "Arial" }}>
+      <h2>Trainer Session Attendance Dashboard</h2>
+
+      <div
+        style={{
+          background: "#f4f4f4",
+          padding: "15px",
+          marginBottom: "20px",
+          borderRadius: "8px",
+        }}
+      >
+        <h3>Total Attendance: {totalAttendance}</h3>
+        <p>Total Sessions: {sessions.length}</p>
+      </div>
+
+      <table
+        border="1"
+        cellPadding="10"
+        cellSpacing="0"
+        width="100%"
+      >
+        <thead>
+          <tr>
+            <th>Trainer</th>
+            <th>Session</th>
+            <th>Date</th>
+            <th>Attendance</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sessions.map((session) => (
+            <tr key={session.id}>
+              <td>{session.trainer}</td>
+              <td>{session.session}</td>
+              <td>{session.date}</td>
+              <td>{session.attendance}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
